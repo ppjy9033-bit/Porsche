@@ -1,0 +1,566 @@
+/* 폰트 임포트 */
+@import url('https://googleapis.com');
+
+:root {
+    --p-red: #D5001C;
+    --p-black: #000000;
+    --p-white: #ffffff;
+    --p-transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--p-black);
+    color: var(--p-white);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* [Header] 핵심 수정: 요소들을 양 옆으로 분산 */
+.p-header {
+    width: 100%;
+    height: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    transition: var(--p-transition);
+    z-index: 1000;
+}
+
+/* 메뉴가 너무 퍼지지 않게 가두고, 내부 요소 정렬 */
+.p-header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 40px; /* 화면이 작아져도 좌우에 40px 여백 유지 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    height: 100%;
+}
+
+/* 로고를 화면 정중앙에 강제 고정 */
+.p-logo-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+}
+
+.p-logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--p-white);
+    text-decoration: none;
+    margin-right: -12px;
+}
+
+/* 왼쪽 네비게이션 그룹 */
+.nav-left {
+    display: flex;
+    gap: 30px;
+}
+
+.p-nav-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.p-nav-link:hover { color: var(--p-white); }
+
+/* 오른쪽 로그인 버튼 */
+.btn-p-login {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--p-white);
+    padding: 8px 20px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-p-login:hover {
+    background: var(--p-white);
+    color: var(--p-black);
+}
+
+.btn-menu-toggle {
+    width: auto; 
+    display: inline-flex; /* flex에서 inline-flex로 변경 */
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;       /* 모든 테두리 제거 */
+    outline: none;      /* 클릭 시 생기는 파란 선 제거 */
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.btn-menu-toggle:focus,
+.btn-menu-toggle:active {
+    outline: none;
+    border: none;
+}
+
+/* 아이콘 박스 (두 줄 선) */
+.menu-icon-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;           /* 선 사이의 간격 */
+}
+
+.menu-line {
+    width: 22px;        /* 선 길이 */
+    height: 1.5px;      /* 선 두께 */
+    background-color: #fff;
+    transition: 0.3s;
+}
+
+/* 선 위아래에 작은 점이나 짧은 선을 추가해 디자인 요소 가미 */
+.menu-line::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--p-white);
+}
+
+.menu-text {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1;
+}
+
+/* 화면이 좁아질 때 (850px 기준) */
+@media (min-width: 851px) {
+    .btn-menu-toggle { display: none; }
+}
+
+/* 850px 이하일 때 기존 메뉴 숨기기 */
+@media (max-width: 850px) {
+    .p-nav-link { display: none; }
+    .p-logo img {
+        /* 기존 PC 크기보다 확연히 줄여서 겹침 방지 */
+        height: 10px !important;  /* 높이를 10px 정도로 아주 슬림하게 조절 */
+        width: auto;               /* 비율 유지 */
+        
+        /* 혹시 모를 좌우 여백 확보 */
+        max-width: 110px !important; 
+    }
+
+    /* 로고가 너무 위나 아래로 치우쳐 보인다면 미세 조정 */
+    .p-logo-wrapper {
+        top: 50%;
+        transform: translate(-50%, -60%);
+    }
+}
+
+@media (max-width: 400px) {
+    .p-logo img {
+        height: 8px !important; /* 화면이 더 작아지면 더 작게 */
+    }
+}
+/* 버튼 호버 효과 */
+.btn-menu-toggle:hover .menu-line {
+    width: 30px; /* 선이 길어지는 효과 */
+}
+.btn-menu-toggle:hover .menu-text {
+    opacity: 0.7;
+}
+
+/* 서브 메뉴바 배경 (어둡게 처리) */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: -100%; /* 처음에는 화면 왼쪽 밖으로 숨김 */
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8); /* 배경 어둡게 */
+    backdrop-filter: blur(5px); /* 배경 블러 효과 */
+    transition: 0.5s ease-in-out;
+    z-index: 2000;
+}
+
+/* 메뉴가 열렸을 때 클래스 */
+.mobile-menu-overlay.active {
+    left: 0;
+}
+
+/* 실제 메뉴 박스 */
+.mobile-menu-content {
+    width: 300px; /* 메뉴바 너비 */
+    height: 100%;
+    background: #000; /* 포르쉐 느낌의 블랙 */
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 닫기 버튼 */
+.btn-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-bottom: 40px;
+}
+
+/* 메뉴 리스트 스타일 */
+.mobile-menu-list {
+    list-style: none;
+    padding: 0;
+}
+
+.mobile-menu-list li {
+    margin-bottom: 30px;
+}
+
+.mobile-menu-list a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.mobile-menu-list a:hover {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* [Banner] */
+#banner {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                url('../img/banner.jpg') center/cover no-repeat;
+}
+
+.p-hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.p-hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.8);
+}
+
+.btn-p-outline {
+    background: transparent;
+    border: 1px solid var(--p-white);
+    color: var(--p-white);
+    padding: 15px 45px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.4s;
+    cursor: pointer;
+    margin-top: 40px;
+}
+
+.btn-p-outline:hover {
+    background: var(--p-white);
+    color: var(--p-black);
+}
+
+/* 섹션 공통 여백 */
+.section-padding { padding: 140px 0; }
+
+/* Models 섹션 타이틀 */
+.p-section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 80px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+/* 차량 카드 스타일 */
+.p-model-card {
+    height: 550px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.p-model-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p-model-card:hover .p-model-img {
+    transform: scale(1.1); /* 호버 시 부드러운 확대 */
+}
+
+.p-model-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 50px 40px;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+}
+
+.p-model-info h3 { font-size: 2rem; font-weight: 700; margin-bottom: 5px; }
+.p-model-info p { font-size: 0.9rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; }
+
+/* Events (CTA) */
+.p-cta-section {
+    height: 600px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://unsplash.com') center/cover fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-p-red {
+    background: var(--p-red);
+    color: #fff;
+    border: none;
+    padding: 18px 55px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.4s;
+}
+
+.btn-p-red:hover { background: #b00018; transform: translateY(-5px); }
+
+#about {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 150px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center; /* 가로 중앙 */
+    align-items: center;     /* 세로 중앙 */
+}
+
+/* 내부 컨테이너 (부트스트랩 container가 안 먹힐 때를 대비) */
+.p-about-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center; /* 텍스트 중앙 정렬 */
+}
+
+/* 텍스트 요소들 */
+.p-about-text {
+    margin-bottom: 60px;
+}
+
+#about .p-label {
+    color: #D5001C !important;
+    font-weight: 800;
+    letter-spacing: 6px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 20px;
+}
+
+#about h2.p-about-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #000 !important;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+#about .p-about-desc {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #444 !important;
+    max-width: 750px;
+    margin: 0 auto; /* 문단 자체를 중앙으로 */
+}
+
+/* 이미지 프레임 */
+.p-about-img-frame {
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.p-about-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 사진이 꽉 차게 */
+    display: block;
+}
+
+.p-footer {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    padding: 100px 0 60px;
+    width: 100%;
+    border-top: 1px solid #1a1a1a;
+}
+
+/* 중앙 정렬용 컨테이너 */
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ★ 상단 영역: flex로 정렬 ★ */
+.footer-top-section {
+    display: flex !important;
+    justify-content: flex-start; /* 왼쪽부터 차례대로 배치 */
+    align-items: flex-start;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* 얇은 가로 구분선 */
+    position: relative; /* 워터마크 로고의 기준점 */
+}
+
+/* 메뉴 컬럼 간격 */
+.footer-menu-col {
+    width: 200px;
+    margin-right: 40px;
+}
+
+/* ★ 워터마크 로고: 오른쪽 끝에 완벽히 고정 ★ */
+.footer-brand-watermark {
+    flex-grow: 1; /* 남는 공간을 다 차지함 */
+    text-align: right; /* 글자를 오른쪽 끝으로 밀어냄 */
+}
+
+.watermark-text {
+    font-size: 4.5rem;
+    font-weight: 900;
+    letter-spacing: 15px;
+    opacity: 0.06; /* 매우 흐릿하게 배경처럼 */
+    margin: 0;
+    margin-right: -15px; /* 자간 보정 */
+    line-height: 1;
+}
+
+/* ★ 보라색 링크 방지 및 리스트 점 제거 ★ */
+.footer-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.p-footer a, 
+.p-footer a:visited {
+    color: rgba(255, 255, 255, 0.4) !important; /* 항상 은은한 흰색 고정 */
+    text-decoration: none !important;
+}
+
+.p-footer a:hover {
+    color: #ffffff !important; /* 올렸을 때만 선명한 흰색 */
+}
+
+/* ★ 하단 영역: 좌우 끝으로 완벽히 분리 ★ */
+.footer-bottom-section {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.footer-legal, .footer-social {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+}
+
+.legal-links a, .footer-social a {
+    margin-left: 20px;
+}
+
+@media (max-width: 850px) {
+    /* 1. 상단 영역을 세로 배치로 변경 */
+    .footer-top-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 40px;
+    }
+
+    /* 2. 메뉴 컬럼 너비를 100%로 변경하고 간격 조정 */
+    .footer-menu-col {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+
+    /* 3. 워터마크 크기 대폭 축소 및 정렬 변경 */
+    .footer-brand-watermark {
+        width: 100%;
+        text-align: left; /* 모바일에서는 왼쪽 정렬이 더 자연스러움 */
+        margin-top: 20px;
+    }
+
+    .watermark-text {
+        font-size: 2.5rem; /* 크기 축소 */
+        letter-spacing: 8px; /* 자간 축소 */
+        margin-right: -8px;
+    }
+
+    /* 4. 하단 영역(카피라이트, 소셜) 세로 배치 */
+    .footer-bottom-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .footer-legal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .legal-links a {
+        margin-left: 0;
+        margin-right: 15px; /* 왼쪽 마진 대신 오른쪽 마진으로 변경 */
+    }
+
+    .footer-social {
+        margin-top: 10px;
+    }
+    
+    .footer-social a {
+        margin-left: 0;
+        margin-right: 20px;
+    }
+}

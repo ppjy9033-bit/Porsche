@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Kr</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-nav">
+
+    <header class="p-header">
+    <div class="container">
+        <!-- 왼쪽 메뉴 -->
+        <nav class="nav-left">
+            <!-- PC용 메뉴 (기존) -->
+            <a class="p-nav-link" href="#banner">Home</a>
+            <a class="p-nav-link" href="#models">Models</a>
+            <a class="p-nav-link" href="#events">Events</a>
+            <a class="p-nav-link" href="#about">About</a>
+
+            <!-- 모바일용 MENU 버튼 -->
+            <button class="btn-menu-toggle" id="menuBtn">
+                <div class="menu-icon-box">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </div>
+                <span class="menu-text">MENU</span>
+            </button>
+
+            <!-- 왼쪽에서 튀어나올 서브 메뉴바 (추가) -->
+            <div class="mobile-menu-overlay" id="menuOverlay">
+                <div class="mobile-menu-content">
+                    <button class="btn-close" id="closeBtn">×</button>
+                    <ul class="mobile-menu-list">
+                        <li><a href="#banner">Home</a></li>
+                        <li><a href="#models">Models</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 중앙 로고 -->
+        <div class="p-logo-wrapper">
+            <a class="p-logo" href="#banner">
+                <img src="img/logo.svg" alt="logo">
+            </a>
+        </div>
+
+        <!-- 오른쪽 유틸리티 -->
+        <div class="nav-right">
+            <button class="btn-p-login">LOGIN</button>
+        </div>
+    </div>
+</header>
+
+
+<!-- 배너 영역 -->
+<section id="banner" class="vh-100 d-flex align-items-center justify-content-center text-center">
+    <div class="banner-content">
+        <h1 class="p-hero-title">Panamera <span class="p-red">Red</span><br>Exclusive</h1>
+        <p class="p-hero-sub mt-4">스포츠카의 영혼을 담은 럭셔리 세단.</p>
+        <div class="mt-5">
+            <button class="btn-p-outline">Discover More</button>
+        </div>
+    </div>
+</section>
+
+    <!-- Models -->
+    <section id="models" class="section-padding bg-black">
+        <div class="container-fluid px-lg-5">
+            <h2 class="p-section-title">The Models</h2>
+            <div class="row g-4">
+                <!-- 911 -->
+                <div class="col-md-4">
+                    <div class="p-model-card">
+                        <div class="p-model-img" style="background-image: url('img/car1.jpg')"></div>
+                        <div class="p-model-info">
+                            <h3>911 Carrera</h3>
+                            <p>Timeless Machine</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Taycan -->
+                <div class="col-md-4">
+                    <div class="p-model-card">
+                        <div class="p-model-img" style="background-image: url('img/car2.jpeg')"></div>
+                        <div class="p-model-info">
+                            <h3>Taycan</h3>
+                            <p>Soul, Electrified</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cayenne -->
+                <div class="col-md-4">
+                    <div class="p-model-card">
+                        <div class="p-model-img" style="background-image: url('img/car3.jpeg')"></div>
+                        <div class="p-model-info">
+                            <h3>Cayenne</h3>
+                            <p>Sportscar Together</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="p-cta-section">
+        <div class="p-cta-content text-center text-white">
+            <h2 class="display-3 fw-bold mb-4">Porsche Experience</h2>
+            <p class="mb-5 opacity-75">전문 인스트럭터와 함께 드림카를 경험해 보세요.</p>
+            <button class="btn-p-red">상담 신청하기</button>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="p-about-container">
+            <!-- 텍스트 영역 -->
+            <div class="p-about-text">
+                <span class="p-label">Brand Story</span>
+                <h2 class="p-about-title">The Porsche Principle</h2>
+                <p class="p-about-desc">
+                    포르쉐는 단순히 자동차를 만드는 것이 아니라 드라이버의 열망을 설계합니다.<br>
+                    성능과 효율이라는 상반된 가치를 조화시키는 것, 그것이 우리의 원칙입니다.
+                </p>
+            </div>
+            <!-- 이미지 영역 -->
+            <div class="p-about-img-frame">
+                <img src="img/aboutImg.jpeg" alt="Porsche Story">
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="p-footer">
+        <div class="footer-container">
+            <div class="footer-top-section">
+                <div class="footer-menu-col">
+                    <h5 class="footer-label">Models</h5>
+                    <ul class="footer-list">
+                        <li><a href="#models">911 Carrera</a></li>
+                        <li><a href="#models">Taycan</a></li>
+                        <li><a href="#models">Cayenne</a></li>
+                        <li><a href="#models">Panamera</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-menu-col">
+                    <h5 class="footer-label">Service</h5>
+                    <ul class="footer-list">
+                        <li><a href="#events">온라인 시승 신청</a></li>
+                        <li><a href="#">포르쉐 센터 찾기</a></li>
+                        <li><a href="#">뉴스룸</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-brand-watermark">
+                    <h2 class="watermark-text">PORSCHE</h2>
+                </div>
+                
+            </div>
+
+            <div class="footer-bottom-section">
+                <div class="footer-legal">
+                    <span class="copyright-text">© 2026 Porsche Korea Ltd.</span>
+                    <div class="legal-links">
+                        <a href="#">개인정보 처리방침</a>
+                        <a href="#">쿠키 정책</a>
+                        <a href="#">법적 고지</a>
+                    </div>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 부트스트랩 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- 커스텀 JS 연결 -->
+    <script src="js/script.js"></script>
+</body>
+</html>
